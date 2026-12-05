@@ -12,7 +12,7 @@ Corte de prueba: octubre de 2025 a abril de 2026 (40.326 registros). Todos los n
 | **Random Forest** | **0,3814** | 0,1244 | **0,9675** | 20,30 |
 
 - El Random Forest mejora a la línea base en RMSE y R², pero no en MAE ni en WAPE simple: repetir el mes anterior ya es un predictor muy fuerte.
-- El consumo total predicho queda 1,04 % por debajo del real. El 6,01 % de los registros (2,422) se marca como variación inusual.
+- El consumo total predicho queda 1,04 % por debajo del real. El 6,01 % de los registros (2.422) se marca como variación inusual.
 - Benchmark de entrenamiento con 1 núcleo frente a todos los disponibles: en el nodo de GitHub Actions (2 núcleos) el speedup fue de 1,25x (eficiencia 0,63). Los tiempos dependen de la máquina y varían entre ejecuciones.
 
 Detalle en `resultados/` (tablas CSV, `resultados.json` y figuras) y en el informe del proyecto.
