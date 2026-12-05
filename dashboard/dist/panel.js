@@ -64,6 +64,7 @@ function activar() {
   const grafico = Lineas.crear(id("tendencia"));
   let resultados = [];
   let animarProxima = true;
+  let vista = "total";
   let reproduccion = null;
   const meses = calidad.meses;
 
@@ -96,16 +97,19 @@ function activar() {
       if (evento?.target === hasta) desde.value = hasta.value; else hasta.value = desde.value;
     }
     const inicio = Number(desde.value), fin = Number(hasta.value);
-    const porMes = new Map(), porEmpresa = new Map(), porUso = new Map();
+    const porMes = new Map(), porEmpresa = new Map(), porUso = new Map(), porMesUso = new Map();
     let suministros = 0, centikwh = 0;
     for (const [mes, codigo, , grupoFila, usoFila, cantidad, energia] of registros) {
-      if (mes < inicio || mes > fin || (empresa.value && codigo !== empresa.value)
-        || (grupo.value && grupoFila !== grupo.value) || (uso.value && usoFila !== uso.value)) continue;
+      if (mes < inicio || mes > fin || (empresa.value && codigo !== empresa.value) || (grupo.value && grupoFila !== grupo.value)) continue;
+      porUso.set(usoFila, (porUso.get(usoFila) || 0) + energia);
+      const deUso = porMesUso.get(mes) || new Map();
+      deUso.set(usoFila, (deUso.get(usoFila) || 0) + energia);
+      porMesUso.set(mes, deUso);
+      if (uso.value && usoFila !== uso.value) continue;
       const total = porMes.get(mes) || { periodo: mes, suministros: 0, centikwh: 0 };
       total.suministros += cantidad; total.centikwh += energia;
       porMes.set(mes, total);
       porEmpresa.set(codigo, (porEmpresa.get(codigo) || 0) + energia);
-      porUso.set(usoFila, (porUso.get(usoFila) || 0) + energia);
       suministros += cantidad; centikwh += energia;
     }
     const hay = porMes.size > 0;
@@ -121,10 +125,27 @@ function activar() {
 
     resultados = [...porMes.values()];
     const serie = meses.filter((mes) => mes >= inicio && mes <= fin);
+    const sumaUsos = [...porUso.values()].reduce((a, b) => a + b, 0);
+    const ordenUsos = ["RESIDENCIAL", "COMERCIAL", "INDUSTRIAL", "ALUMBRADO PUBLICO"].filter((u) => porUso.has(u));
+    const porTipo = vista === "uso";
+    id("ayuda-grafico").textContent = porTipo
+      ? "Una línea por tipo de uso (GWh). Aquí no se aplica el filtro de uso."
+      : "Pasa el cursor por el gráfico para ver el valor de cada mes (GWh).";
+    id("leyenda-lineas").hidden = !porTipo;
+    id("leyenda-lineas").replaceChildren(...(porTipo ? ordenUsos : []).map((u) => {
+      const li = document.createElement("li");
+      const marca = document.createElement("i");
+      marca.style.background = coloresUso[u];
+      li.append(marca, etiquetas[u] || u);
+      return li;
+    }));
+    const valorMes = (m, u) => (porMesUso.has(m) ? (porMesUso.get(m).get(u) || 0) / 1e8 : null);
     grafico.poner({
       etiquetas: serie.map((m) => mesCorto.format(fecha(m))),
-      series: [{ nombre: "Consumo", color: "#17707A", valores: serie.map((m) => (porMes.has(m) ? porMes.get(m).centikwh / 1e8 : null)), relleno: true }],
-      marcarMax: true,
+      series: porTipo
+        ? ordenUsos.map((u) => ({ nombre: etiquetas[u] || u, color: coloresUso[u], valores: serie.map((m) => valorMes(m, u)), grosor: 2.6 }))
+        : [{ nombre: "Consumo", color: "#17707A", valores: serie.map((m) => (porMes.has(m) ? porMes.get(m).centikwh / 1e8 : null)), relleno: true }],
+      marcarMax: !porTipo,
       desdeCero: true,
       formatoEje: (v) => compacto.format(v),
       formatoValor: (v) => `${decimal.format(v)} GWh`,
@@ -152,17 +173,32 @@ function activar() {
 
     const usos = [...porUso].sort((a, b) => b[1] - a[1]);
     const barraUso = id("uso-barra");
-    barraUso.replaceChildren(...usos.map(([u, e]) => Object.assign(document.createElement("span"), {
-      title: `${etiquetas[u] || u}: ${decimal.format(100 * e / centikwh)} %`,
-    })));
-    [...barraUso.children].forEach((s, i) => { s.style.background = coloresUso[usos[i][0]] || "#8697A3"; s.style.width = "0"; });
-    requestAnimationFrame(() => requestAnimationFrame(() => [...barraUso.children].forEach((s, i) => { s.style.width = `${100 * usos[i][1] / centikwh}%`; })));
+    barraUso.replaceChildren(...usos.map(([u, e]) => {
+      const seg = document.createElement("span");
+      const pct = 100 * e / sumaUsos;
+      seg.title = `${etiquetas[u] || u}: ${decimal.format(pct)} %`;
+      seg.style.background = coloresUso[u] || "#8697A3";
+      seg.style.color = u === "COMERCIAL" ? "#0E1F2E" : "#F6F7F2";
+      seg.style.width = "0";
+      seg.dataset.ancho = String(pct);
+      if (pct >= 9) seg.append(Object.assign(document.createElement("b"), { textContent: `${etiquetas[u] || u} ${decimal.format(pct)} %` }));
+      if (uso.value && uso.value !== u) { seg.style.opacity = ".45"; seg.style.color = "#0E1F2E"; }
+      return seg;
+    }));
+    requestAnimationFrame(() => requestAnimationFrame(() => [...barraUso.children].forEach((s) => { s.style.width = `${s.dataset.ancho}%`; })));
     id("uso-leyenda").replaceChildren(...usos.map(([u, e]) => {
       const li = document.createElement("li");
-      const marca = Object.assign(document.createElement("i"), {});
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.setAttribute("aria-pressed", String(uso.value === u));
+      boton.title = uso.value === u ? "Quitar este filtro" : "Filtrar por este tipo de uso";
+      const marca = document.createElement("i");
       marca.style.background = coloresUso[u] || "#8697A3";
-      li.append(marca, Object.assign(document.createElement("span"), { textContent: etiquetas[u] || u }),
-        Object.assign(document.createElement("b"), { textContent: `${decimal.format(100 * e / centikwh)} %` }));
+      boton.append(marca, Object.assign(document.createElement("span"), { textContent: etiquetas[u] || u }),
+        Object.assign(document.createElement("b"), { textContent: `${decimal.format(100 * e / sumaUsos)} %` }),
+        Object.assign(document.createElement("small"), { textContent: `${decimal.format(e / 1e8)} GWh` }));
+      boton.addEventListener("click", () => { detener(); uso.value = uso.value === u ? "" : u; actualizar(); });
+      li.append(boton);
       return li;
     }));
 
@@ -179,6 +215,15 @@ function activar() {
     }));
   }
 
+  for (const [boton, valor] of [["vista-total", "total"], ["vista-uso", "uso"]]) {
+    id(boton).addEventListener("click", () => {
+      vista = valor;
+      id("vista-total").setAttribute("aria-pressed", String(valor === "total"));
+      id("vista-uso").setAttribute("aria-pressed", String(valor === "uso"));
+      animarProxima = true;
+      actualizar();
+    });
+  }
   id("filtros").addEventListener("change", actualizar);
   id("filtros").addEventListener("reset", () => { detener(); animarProxima = true; setTimeout(actualizar, 0); });
 

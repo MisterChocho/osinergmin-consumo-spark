@@ -155,3 +155,21 @@ thead th { background: var(--tinta); color: var(--papel-claro); font-weight: 600
 @media (prefers-reduced-motion: reduce) {
   .cinta, .barra, .uso-barra span, .puntos i { transition: none; }
 }
+
+/* ——— Vista por tipo de uso ——— */
+.segmento { display: inline-flex; margin-top: .9rem; border: 2px solid var(--tinta); }
+.segmento button { border: 0; min-height: 2.2rem; padding: .3rem .9rem; background: transparent; font-size: .88rem; }
+.segmento button + button { border-left: 2px solid var(--tinta); }
+.segmento button[aria-pressed="true"] { background: var(--tinta); color: var(--amarillo); }
+.leyenda-lineas { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .6rem; font-size: .88rem; }
+.leyenda-lineas li { display: flex; align-items: center; gap: .45rem; }
+.leyenda-lineas i { width: 1.1rem; height: .28rem; display: block; }
+.uso-barra span { display: flex; align-items: center; justify-content: flex-start; padding-inline: .7rem; overflow: hidden; }
+.uso-barra b { font-size: .88rem; font-weight: 600; white-space: nowrap; }
+.uso-leyenda { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .4rem 1rem; }
+.uso-leyenda button { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: .1rem .6rem; text-align: left; padding: .55rem .7rem; border: 2px solid transparent; background: var(--papel-claro); min-height: 0; font-weight: 500; }
+.uso-leyenda button:hover { border-color: var(--tinta); }
+.uso-leyenda button[aria-pressed="true"] { background: var(--tinta); color: var(--papel-claro); }
+.uso-leyenda small { grid-column: 2 / -1; color: var(--suave); font-size: .8rem; }
+.uso-leyenda [aria-pressed="true"] small { color: #A9B7BF; }
+.uso-leyenda i { transform: none; align-self: center; }

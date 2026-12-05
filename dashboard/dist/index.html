@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="./estilos.css?v=5">
-  <script src="./datos.js?v=5" defer></script>
-  <script src="./modelo.js?v=5" defer></script>
-  <script src="./lineas.js?v=5" defer></script>
-  <script src="./panel.js?v=5" defer></script>
-  <script src="./modelo-panel.js?v=5" defer></script>
+  <link rel="stylesheet" href="./estilos.css?v=7">
+  <script src="./datos.js?v=7" defer></script>
+  <script src="./modelo.js?v=7" defer></script>
+  <script src="./lineas.js?v=7" defer></script>
+  <script src="./panel.js?v=7" defer></script>
+  <script src="./modelo-panel.js?v=7" defer></script>
 </head>
 <body>
   <header class="placa">
@@ -58,7 +58,12 @@
         <div class="par">
           <section class="bloque">
             <h2>Cómo se movió el consumo</h2>
-            <p class="ayuda">Pasa el cursor por el gráfico para ver el valor de cada mes (GWh).</p>
+            <div class="segmento" role="group" aria-label="Vista del gráfico">
+              <button type="button" id="vista-total" aria-pressed="true">Total</button>
+              <button type="button" id="vista-uso" aria-pressed="false">Por tipo de uso</button>
+            </div>
+            <p class="ayuda" id="ayuda-grafico">Pasa el cursor por el gráfico para ver el valor de cada mes (GWh).</p>
+            <ul id="leyenda-lineas" class="leyenda-lineas" hidden></ul>
             <div class="grafico"><canvas id="tendencia" role="img" aria-label="Evolución mensual del consumo estimado en GWh. Los valores están en la tabla mensual."></canvas></div>
           </section>
           <section class="bloque">
@@ -69,6 +74,7 @@
         </div>
         <section class="bloque">
           <h2>En qué se usa la energía</h2>
+          <p class="ayuda">Toca un tipo de uso para filtrar el panel. El reparto ignora el filtro de uso para que puedas compararlos.</p>
           <div id="uso-barra" class="uso-barra" role="img" aria-label="Reparto del consumo por tipo de uso"></div>
           <ul id="uso-leyenda" class="uso-leyenda"></ul>
         </section>
