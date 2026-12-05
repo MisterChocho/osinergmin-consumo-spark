@@ -55,7 +55,7 @@ jobs:
           assert {m["modelo"] for m in res["modelos"]} == {"Línea base (mes anterior)", "Random Forest"}
           assert res["benchmark_nucleos"][0]["nucleos"] == 1 and len(res["benchmark_nucleos"]) == 2
           assert (out / "modelo.js").read_text().startswith("window.MODELO_OSINERGMIN = ")
-                    print(f"{len(code)} celdas ejecutadas. Muestra del CSV, siete gráficos y resultados verificados.")
+          print(f"{len(code)} celdas ejecutadas. Muestra del CSV, siete gráficos y resultados verificados.")
       - name: Mostrar resultados en el registro
         run: |
           python - <<'PY'

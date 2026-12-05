@@ -22,12 +22,10 @@
     }));
   }
 
-  const mejor = [...m.modelos].sort((a, b) => a.wape_pct - b.wape_pct)[0];
   $("modelo-resumen").textContent = `Entrenamiento antes de ${m.corte_train_test} y prueba desde esa fecha. `
-    + `El mejor modelo en WAPE es ${mejor.modelo} (${dec.format(mejor.wape_pct)} %). `
-    + `Las líneas base repiten el mes anterior o el mismo mes del año anterior.`;
+    + `La línea base repite el consumo del mes anterior; el Random Forest predice el cambio respecto a ese mes.`;
   filas($("tabla-modelos"), m.modelos.map((r) => [
-    r.modelo, num(r.wape_pct), num(r.wape_pond_pct), num(r.mae_log, Intl.NumberFormat("es-PE", { maximumFractionDigits: 4 })),
+    r.modelo, num(r.wape_pct), num(r.mae_log, Intl.NumberFormat("es-PE", { maximumFractionDigits: 4 })),
     r.tiempo_s ? num(r.tiempo_s, Intl.NumberFormat("es-PE", { maximumFractionDigits: 1 })) : "—",
   ]));
 
