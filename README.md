@@ -1,23 +1,19 @@
 # Consumo eléctrico del Perú con PySpark
 
-Proyecto de Cómputo Distribuido y Paralelo (UPAO). Analiza la facturación eléctrica publicada por Osinergmin con PySpark: valida el CSV, compara modelos de predicción con validación temporal, detecta variaciones inusuales y mide el rendimiento secuencial y paralelo.
+Proyecto de Cómputo Distribuido y Paralelo (UPAO). Analiza la facturación eléctrica publicada por Osinergmin con PySpark: valida el CSV, entrena un Random Forest frente a una línea base con validación temporal, detecta variaciones inusuales y mide el rendimiento secuencial y paralelo.
 
 ## Resultados principales
 
 Corte de prueba: octubre de 2025 a abril de 2026 (40.326 registros). Todos los números salen de ejecutar el notebook completo en GitHub Actions y están en [`resultados/`](./resultados).
 
-| Modelo | RMSE (log) | WAPE (%) | WAPE ponderado (%) |
-|---|---|---|---|
-| Mes anterior (línea base) | 0,3989 | 19,66 | 3,64 |
-| Mismo mes del año anterior | 0,6265 | 35,11 | 5,16 |
-| Regresión lineal | 0,3841 | 20,58 | 7,97 |
-| **Random Forest (modelo del Paso 5)** | **0,3811** | 20,24 | 3,49 |
-| Random Forest + rezagos extra (opcional) | **0,3682** | **19,22** | 3,52 |
-| Gradient Boosting | 0,4211 | 21,94 | **3,43** |
+| Modelo | RMSE (log) | MAE (log) | R² | WAPE (%) |
+|---|---|---|---|---|
+| Mes anterior (línea base) | 0,3989 | 0,1175 | 0,9645 | 19,66 |
+| **Random Forest** | **0,3814** | 0,1244 | **0,9675** | 20,30 |
 
-- El Random Forest original mejora a la línea base en RMSE y R² (0,968 frente a 0,965) y en WAPE ponderado, pero no en WAPE simple. Con rezagos extra (Paso 8b, opcional) mejora en todo salvo el ponderado. Repetir el mes anterior ya es un predictor muy fuerte.
-- El consumo total predicho queda 1,02 % por debajo del real. El 5,98 % de los registros se marca como variación inusual.
-- Con 4 núcleos el speedup del entrenamiento es de 2,16x (eficiencia 0,54); con 2 núcleos, 1,78x (eficiencia 0,89). Los tiempos dependen de la máquina de GitHub Actions y varían entre ejecuciones.
+- El Random Forest mejora a la línea base en RMSE y R², pero no en MAE ni en WAPE simple: repetir el mes anterior ya es un predictor muy fuerte.
+- El consumo total predicho queda 1,04 % por debajo del real. El 6,01 % de los registros (2,422) se marca como variación inusual.
+- Benchmark de entrenamiento con 1 núcleo frente a todos los disponibles: en el nodo de GitHub Actions (2 núcleos) el speedup fue de 1,25x (eficiencia 0,63). Los tiempos dependen de la máquina y varían entre ejecuciones.
 
 Detalle en `resultados/` (tablas CSV, `resultados.json` y figuras) y en el informe del proyecto.
 
@@ -43,7 +39,7 @@ Fuente de los datos y licencia Open Data Commons Attribution. [Osinergmin en la 
 
 ## Dashboard
 
-Abre `dashboard/dist/index.html` para explorar el resumen local. Incluye filtros por período, empresa, grupo y uso, gráficos de evolución y ranking, una tabla mensual descargable y una sección con la comparación de modelos, el consumo real frente al predicho y el rendimiento por núcleos (se llena con `dashboard/dist/modelo.js`, que genera el notebook). El consumo estimado suma, para cada fila de la fuente, el consumo promedio multiplicado por la cantidad de suministros. La suma de suministros por mes incluye observaciones repetidas de un mismo suministro a lo largo del tiempo.
+Abre `dashboard/dist/index.html` para explorar el resumen local. Incluye filtros por período, empresa, grupo y uso, gráficos de evolución y ranking, una tabla mensual descargable y una sección con el Random Forest frente a la línea base, el consumo real frente al predicho y el rendimiento con 1 núcleo frente a todos (se llena con `dashboard/dist/modelo.js`, que genera el notebook). El consumo estimado suma, para cada fila de la fuente, el consumo promedio multiplicado por la cantidad de suministros. La suma de suministros por mes incluye observaciones repetidas de un mismo suministro a lo largo del tiempo.
 
 Para regenerar `dashboard/dist/datos.js` con Python 3.11 o posterior y Java 17 o 21:
 
