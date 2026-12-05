@@ -1,7 +1,0 @@
-modelo,rmse_log,mae_log,wape_pct,wape_pond_pct,tiempo_s
-Mes anterior (ingenuo),0.3989,0.1175,19.66,3.64,0.0
-Mismo mes del año anterior,0.6265,0.1975,35.11,5.16,0.0
-Regresión lineal,0.3841,0.1361,20.58,7.97,3.2
-Random Forest,0.3811,0.1245,20.24,3.49,14.5
-Random Forest + rezagos extra,0.3682,0.1184,19.22,3.52,15.0
-Gradient Boosting,0.4211,0.1304,21.94,3.43,22.8
