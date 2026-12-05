@@ -25,7 +25,7 @@
   $("modelo-resumen").textContent = `Entrenamiento antes de ${m.corte_train_test} y prueba desde esa fecha. `
     + `La línea base repite el consumo del mes anterior; el Random Forest predice el cambio respecto a ese mes.`;
   filas($("tabla-modelos"), m.modelos.map((r) => [
-    r.modelo, num(r.wape_pct), num(r.mae_log, Intl.NumberFormat("es-PE", { maximumFractionDigits: 4 })),
+    r.modelo, ...[r.rmse_log, r.mae_log, r.r2].map((v) => num(v, Intl.NumberFormat("es-PE", { maximumFractionDigits: 4 }))),
     r.tiempo_s ? num(r.tiempo_s, Intl.NumberFormat("es-PE", { maximumFractionDigits: 1 })) : "—",
   ]));
 

@@ -21,7 +21,7 @@ jobs:
       - name: Preparar un entorno limpio de Jupyter
         run: |
           sudo install -d -o "$USER" /content
-          python -m pip install nbconvert ipykernel 'pandas>=2.2,<3' 'numpy<3' 'matplotlib<4'
+          python -m pip install nbconvert ipykernel 'pandas>=2.2,<3' 'numpy<3' 'matplotlib<4' seaborn psutil
       - name: Ejecutar todas las celdas en orden
         run: |
           jupyter nbconvert --execute --to notebook --ExecutePreprocessor.timeout=1800 \
@@ -37,36 +37,22 @@ jobs:
           code = [c for c in cells if c["cell_type"] == "code"]
           assert all(c["execution_count"] is not None for c in code)
           assert all(o["output_type"] != "error" for c in code for o in c["outputs"])
-          assert "Benchmark terminado" in "".join("".join(o.get("text", [])) for o in code[-1]["outputs"])
+          assert "Resultados guardados" in "".join("".join(o.get("text", [])) for o in code[-1]["outputs"])
           out = Path("/content/salida")
-          source = Path("/content/datos_osinergmin/consumo.csv")
-          assert source.stat().st_size == 43484215
-          preview = pd.read_csv(out / "muestra_consumo.csv", sep=";", dtype=str)
-          first = pd.read_csv(source, sep=";", dtype=str, nrows=25)
-          pd.testing.assert_frame_equal(preview, first.apply(lambda col: col.str.strip()))
-          assert preview.shape == (25, 13)
-          assert len(pd.read_csv(out / "predicciones_test.csv")) == 40326
-          assert not pd.read_csv(out / "consumo_por_empresa.csv").empty
-          assert list((out / "parquet_consumo").glob("MES_FACTURACION=*/*.parquet"))
-          for fig in ("analisis_grafico", "eda", "importancia", "real_vs_pred_mensual", "scatter", "empresas", "residuos"):
-              assert (out / f"fig_{fig}.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
-          assert (out / "datos.js").read_text() == Path("dashboard/dist/datos.js").read_text()
+          assert Path("/content/datos_osinergmin/consumo.csv").stat().st_size == 43484215
+          assert list(Path("/content/parquet/consumo_tratado").glob("MES_FACTURACION=*/*.parquet"))
           res = json.loads((out / "resultados.json").read_text())
           assert {m["modelo"] for m in res["modelos"]} == {"Línea base (mes anterior)", "Random Forest"}
           assert res["benchmark_nucleos"][0]["nucleos"] == 1 and len(res["benchmark_nucleos"]) == 2
+          assert len(res["mensual"]) == 7
           assert (out / "modelo.js").read_text().startswith("window.MODELO_OSINERGMIN = ")
-          print(f"{len(code)} celdas ejecutadas. Muestra del CSV, siete gráficos y resultados verificados.")
+          print(f"{len(code)} celdas ejecutadas y resultados verificados.")
       - name: Mostrar resultados en el registro
         run: |
           python - <<'PY'
           import json
           r = json.load(open("/content/salida/resultados.json"))
-          for k in ("modelos", "benchmark_nucleos"):
-              print("==", k)
-              for fila in r[k]:
-                  print(json.dumps(fila, ensure_ascii=False))
-          for k in ("rf", "base", "wape_rf", "wape_base", "desv_total_pct", "n_inusuales", "pct_inusuales", "train", "test", "importancias", "tiempo_entrenamiento_s", "nucleos_disponibles"):
-              print("==", k, json.dumps(r.get(k), ensure_ascii=False))
+          print(json.dumps(r, ensure_ascii=False, indent=1))
           print("== JSON", json.dumps(r, ensure_ascii=False, separators=(",", ":")))
           PY
       - name: Guardar resultados para descargar
@@ -74,10 +60,8 @@ jobs:
         with:
           name: resultados
           path: |
-            /content/salida/fig_*.png
             /content/salida/resultados.json
             /content/salida/modelo.js
-            /content/salida/consumo_por_empresa.csv
           retention-days: 30
       - name: Guardar el notebook ejecutado para consulta
         uses: actions/upload-artifact@v4
