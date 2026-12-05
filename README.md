@@ -6,16 +6,16 @@ Proyecto de Cómputo Distribuido y Paralelo (UPAO). Analiza la facturación elé
 
 Corte de prueba: octubre de 2025 a abril de 2026 (40.326 registros). Todos los números salen de ejecutar el notebook completo en GitHub Actions y están en [`resultados/`](./resultados).
 
-| Modelo | RMSE (log) | MAE (log) | R² | WAPE (%) |
+| Modelo | RMSE (log) | MAE (log) | R² | MAE (kWh por suministro) |
 |---|---|---|---|---|
-| Mes anterior (línea base) | 0,3989 | 0,1175 | 0,9645 | 19,66 |
-| **Random Forest** | **0,3814** | 0,1244 | **0,9675** | 20,30 |
+| Mes anterior (línea base) | 0,3989 | 0,1175 | 0,9645 | 519,9 |
+| **Random Forest** | **0,3818** | 0,1231 | **0,9675** | 526,4 |
 
-- El Random Forest mejora a la línea base en RMSE y R², pero no en MAE ni en WAPE simple: repetir el mes anterior ya es un predictor muy fuerte.
-- El consumo total predicho queda 1,04 % por debajo del real. El 6,01 % de los registros (2.422) se marca como variación inusual.
-- Benchmark de entrenamiento con 1 núcleo frente a todos los disponibles: en el nodo de GitHub Actions (2 núcleos) el speedup fue de 1,25x (eficiencia 0,63). Los tiempos dependen de la máquina y varían entre ejecuciones.
+- El Random Forest mejora a la línea base en RMSE y R², pero no en MAE: repetir el mes anterior ya es un predictor muy fuerte.
+- Variaciones inusuales (umbral de 3 desviaciones robustas por tipo de uso): 5.909 de 40.326 registros de prueba.
+- Entrenamiento con 1 núcleo frente a 4 núcleos (nodo de GitHub Actions): 20,6 s frente a 9,7 s, speedup 2,12x y eficiencia 0,53. Los tiempos dependen de la máquina y varían entre ejecuciones.
 
-Detalle en `resultados/` (tablas CSV, `resultados.json` y figuras) y en el informe del proyecto.
+Detalle en `resultados/` (`resultados.json` y benchmark) y en el informe del proyecto.
 
 ## CSV
 
@@ -25,11 +25,9 @@ Detalle en `resultados/` (tablas CSV, `resultados.json` y figuras) y en el infor
 
 [Abrir el proyecto en Google Colab](https://colab.research.google.com/github/MisterChocho/osinergmin-consumo-spark/blob/main/Proyecto_OSINERGMIN_ConsumoSpark.ipynb)
 
-Ejecuta las celdas de arriba hacia abajo. El notebook descarga el CSV oficial en la sesión de Colab y verifica su huella. El Paso 9 (benchmark) va al final porque reinicia Spark.
+Ejecuta las celdas de arriba hacia abajo. El notebook descarga el CSV oficial en la sesión de Colab y verifica su huella. El Paso 5 (1 núcleo frente a todos) reinicia Spark y el Paso 6 vuelve a crear la sesión.
 
 Si el repositorio es privado, en la pestaña **GitHub** de Colab activa **Incluir repositorios privados** y autoriza el acceso. También puedes descargar el `.ipynb` y subirlo desde **Archivo → Subir notebook**.
-
-El paso 1 incluye **Explorar el CSV por filas**: muestra las 13 columnas y hasta 500 filas por consulta.
 
 ## Datos y validación
 
@@ -48,9 +46,9 @@ python -m pip install -r requirements.txt
 python consumo.py
 ```
 
-Usa `python consumo.py --csv "ruta/al/reporte.csv"` para procesar una copia local. En Colab, el mismo resumen se genera en `/content/salida/datos.js`. Cuando Osinergmin publique otro corte, revisa el esquema y el período antes de actualizar la huella y los límites en `consumo.py` y en la celda de utilidades del notebook. El dashboard muestra el corte indicado por el resumen publicado.
+Usa `python consumo.py --csv "ruta/al/reporte.csv"` para procesar una copia local. Cuando Osinergmin publique otro corte, revisa el esquema y el período antes de actualizar la huella y los límites en `consumo.py` y en la celda de descarga del Paso 1 del notebook. El dashboard muestra el corte indicado por el resumen publicado.
 
 
 ## Verificación y resultados automáticos
 
-El workflow `Verificar notebook completo` (ejecución manual desde la pestaña Actions) corre el notebook de principio a fin en un entorno limpio y comprueba las salidas. Las figuras, las tablas y `resultados.json` quedan como artefacto descargable de esa ejecución. Para actualizar `resultados/` y `dashboard/dist/modelo.js`, copia ahí los archivos del artefacto.
+El workflow `Verificar notebook completo` (ejecución manual desde la pestaña Actions) corre el notebook de principio a fin en un entorno limpio y comprueba las salidas. `resultados.json` y `modelo.js` quedan como artefacto descargable de esa ejecución. Para actualizar `resultados/` y `dashboard/dist/modelo.js`, copia ahí esos archivos.

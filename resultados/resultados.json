@@ -1,371 +1,80 @@
 {
   "filas_crudas": 160270,
   "filas_tras_limpieza": 160269,
-  "filas_modelo": 149967,
   "train": 109641,
   "test": 40326,
-  "meses_train": [
-    202402,
-    202403,
-    202404,
-    202405,
-    202406,
-    202407,
-    202408,
-    202409,
-    202410,
-    202411,
-    202412,
-    202501,
-    202502,
-    202503,
-    202504,
-    202505,
-    202506,
-    202507,
-    202508,
-    202509
-  ],
-  "meses_test": [
-    202510,
-    202511,
-    202512,
-    202601,
-    202602,
-    202603,
-    202604
-  ],
-  "rf": {
-    "rmse": 0.3814,
-    "mae": 0.1244,
-    "r2": 0.9675
-  },
-  "base": {
-    "rmse": 0.3989,
-    "mae": 0.1175,
-    "r2": 0.9645
-  },
-  "wape_rf": 20.3,
-  "wape_base": 19.66,
-  "mediana_err_rel_rf": 3.13,
-  "mediana_err_rel_base": 3.05,
-  "importancias": [
-    [
-      "COD_EMPRESA_i",
-      0.1761
-    ],
-    [
-      "CTARIFA_i",
-      0.1514
-    ],
-    [
-      "log_sum",
-      0.1126
-    ],
-    [
-      "lag1",
-      0.1084
-    ],
-    [
-      "lag12",
-      0.0938
-    ],
-    [
-      "lag1_sum",
-      0.0863
-    ],
-    [
-      "mes_idx",
-      0.0669
-    ],
-    [
-      "mes_num",
-      0.0613
-    ],
-    [
-      "delta_estacional",
-      0.0579
-    ],
-    [
-      "COD_TARIFA",
-      0.0423
-    ],
-    [
-      "USO_i",
-      0.0229
-    ],
-    [
-      "GRUPO_i",
-      0.0104
-    ],
-    [
-      "tiene_lag12",
-      0.0097
-    ]
-  ],
-  "tiempo_entrenamiento_s": 26.29,
-  "desv_total_pct": -1.04,
-  "mensual": [
-    {
-      "MES_FACTURACION": 202510,
-      "real": 1654106393.0,
-      "pred": 1636870286.0
-    },
-    {
-      "MES_FACTURACION": 202511,
-      "real": 1521378581.0,
-      "pred": 1517639014.0
-    },
-    {
-      "MES_FACTURACION": 202512,
-      "real": 1529838944.0,
-      "pred": 1509498165.0
-    },
-    {
-      "MES_FACTURACION": 202601,
-      "real": 1676726655.0,
-      "pred": 1655778208.0
-    },
-    {
-      "MES_FACTURACION": 202602,
-      "real": 1556062993.0,
-      "pred": 1536326487.0
-    },
-    {
-      "MES_FACTURACION": 202603,
-      "real": 1618869147.0,
-      "pred": 1586904810.0
-    },
-    {
-      "MES_FACTURACION": 202604,
-      "real": 1654810058.0,
-      "pred": 1652678546.0
-    }
-  ],
-  "empresa_top": [
-    {
-      "RAZON_SOCIAL": "LUZ DEL SUR S.A.",
-      "real": 3294814598.67,
-      "pred": 3240525433.16,
-      "sumin": 9621674.0,
-      "n": 548,
-      "kwh_por_sumin_real": 342.44,
-      "desv_pct": -1.65
-    },
-    {
-      "RAZON_SOCIAL": "PLUZ ENERGÍA PERU",
-      "real": 2379400923.74,
-      "pred": 2373003744.98,
-      "sumin": 11444614.0,
-      "n": 1059,
-      "kwh_por_sumin_real": 207.91,
-      "desv_pct": -0.27
-    },
-    {
-      "RAZON_SOCIAL": "HIDRANDINA S. A.",
-      "real": 1056112867.54,
-      "pred": 1049404817.32,
-      "sumin": 8540741.0,
-      "n": 4530,
-      "kwh_por_sumin_real": 123.66,
-      "desv_pct": -0.64
-    },
-    {
-      "RAZON_SOCIAL": "ELECTRO CENTRO",
-      "real": 684528929.26,
-      "pred": 684053579.01,
-      "sumin": 8183510.0,
-      "n": 7508,
-      "kwh_por_sumin_real": 83.65,
-      "desv_pct": -0.07
-    },
-    {
-      "RAZON_SOCIAL": "ELECTRO NOROESTE S.A.",
-      "real": 617393787.79,
-      "pred": 608449220.15,
-      "sumin": 4137051.0,
-      "n": 3248,
-      "kwh_por_sumin_real": 149.24,
-      "desv_pct": -1.45
-    },
-    {
-      "RAZON_SOCIAL": "ELECTRO ORIENTE S.A.",
-      "real": 581411225.53,
-      "pred": 578144890.57,
-      "sumin": 4268026.0,
-      "n": 5101,
-      "kwh_por_sumin_real": 136.22,
-      "desv_pct": -0.56
-    },
-    {
-      "RAZON_SOCIAL": "SOCIEDAD ELECTRICA DEL SUR OESTE S.A.",
-      "real": 547476144.06,
-      "pred": 544494073.19,
-      "sumin": 3647854.0,
-      "n": 2117,
-      "kwh_por_sumin_real": 150.08,
-      "desv_pct": -0.54
-    },
-    {
-      "RAZON_SOCIAL": "ELECTRO SUR ESTE S.A.",
-      "real": 477701544.23,
-      "pred": 466325736.11,
-      "sumin": 4877511.0,
-      "n": 3403,
-      "kwh_por_sumin_real": 97.94,
-      "desv_pct": -2.38
-    },
-    {
-      "RAZON_SOCIAL": "ELECTRO NORTE S.A.",
-      "real": 442605939.97,
-      "pred": 439910790.23,
-      "sumin": 3165290.0,
-      "n": 2130,
-      "kwh_por_sumin_real": 139.83,
-      "desv_pct": -0.61
-    },
-    {
-      "RAZON_SOCIAL": "ELECTRO DUNAS S.A.A",
-      "real": 289238144.12,
-      "pred": 287406441.99,
-      "sumin": 2035507.0,
-      "n": 2546,
-      "kwh_por_sumin_real": 142.1,
-      "desv_pct": -0.63
-    }
-  ],
-  "umbral_por_uso": {
-    "ALUMBRADO PUBLICO": 1.787,
-    "COMERCIAL": 0.622,
-    "INDUSTRIAL": 1.298,
-    "RESIDENCIAL": 0.132
-  },
-  "K_mad": 6.0,
-  "n_inusuales": 2422,
-  "pct_inusuales": 6.01,
-  "inusual_sobre": 1229,
-  "inusual_bajo": 1193,
-  "inusual_por_uso": {
-    "ALUMBRADO PUBLICO": 4.08,
-    "COMERCIAL": 4.97,
-    "INDUSTRIAL": 4.3,
-    "RESIDENCIAL": 6.93
-  },
-  "top_inusuales": [
-    {
-      "MES_FACTURACION": 202511,
-      "RAZON_SOCIAL": "ELECTRO NOROESTE S.A.",
-      "CTARIFA": "BT5B-NR",
-      "USO": "COMERCIAL",
-      "SUMINISTROS": 168.0,
-      "PROMEDIO_CONSUMO": 243.6,
-      "pred_kwh": 99.5,
-      "desv_pct": 144.7
-    },
-    {
-      "MES_FACTURACION": 202510,
-      "RAZON_SOCIAL": "PROYECTO ESPECIAL CHAVIMOCHIC",
-      "CTARIFA": "BT5B",
-      "USO": "RESIDENCIAL",
-      "SUMINISTROS": 697.0,
-      "PROMEDIO_CONSUMO": 8.3,
-      "pred_kwh": 2.9,
-      "desv_pct": 181.5
-    },
-    {
-      "MES_FACTURACION": 202603,
-      "RAZON_SOCIAL": "PROYECTO ESPECIAL CHAVIMOCHIC",
-      "CTARIFA": "BT5B",
-      "USO": "RESIDENCIAL",
-      "SUMINISTROS": 584.0,
-      "PROMEDIO_CONSUMO": 6.9,
-      "pred_kwh": 2.9,
-      "desv_pct": 139.5
-    },
-    {
-      "MES_FACTURACION": 202602,
-      "RAZON_SOCIAL": "CONSORCIO ELECTRICO DE VILLACURI SAC",
-      "CTARIFA": "BT5B",
-      "USO": "RESIDENCIAL",
-      "SUMINISTROS": 277.0,
-      "PROMEDIO_CONSUMO": 21.5,
-      "pred_kwh": 11.9,
-      "desv_pct": 79.8
-    },
-    {
-      "MES_FACTURACION": 202603,
-      "RAZON_SOCIAL": "CONSORCIO ELECTRICO DE VILLACURI SAC",
-      "CTARIFA": "BT5B",
-      "USO": "RESIDENCIAL",
-      "SUMINISTROS": 328.0,
-      "PROMEDIO_CONSUMO": 11.8,
-      "pred_kwh": 20.4,
-      "desv_pct": -42.3
-    },
-    {
-      "MES_FACTURACION": 202510,
-      "RAZON_SOCIAL": "HIDRANDINA S. A.",
-      "CTARIFA": "BT5E",
-      "USO": "RESIDENCIAL",
-      "SUMINISTROS": 418.0,
-      "PROMEDIO_CONSUMO": 4.6,
-      "pred_kwh": 7.7,
-      "desv_pct": -40.4
-    },
-    {
-      "MES_FACTURACION": 202601,
-      "RAZON_SOCIAL": "ERGÓN PERÚ S.A.C.",
-      "CTARIFA": "BT8",
-      "USO": "RESIDENCIAL",
-      "SUMINISTROS": 77901.0,
-      "PROMEDIO_CONSUMO": 10.2,
-      "pred_kwh": 6.3,
-      "desv_pct": 61.9
-    },
-    {
-      "MES_FACTURACION": 202601,
-      "RAZON_SOCIAL": "ERGÓN PERÚ S.A.C.",
-      "CTARIFA": "BT8",
-      "USO": "RESIDENCIAL",
-      "SUMINISTROS": 68101.0,
-      "PROMEDIO_CONSUMO": 9.7,
-      "pred_kwh": 6.0,
-      "desv_pct": 61.8
-    }
-  ],
+  "corte_train_test": 202510,
   "modelos": [
     {
       "modelo": "Línea base (mes anterior)",
-      "rmse_log": 0.3989,
-      "mae_log": 0.1175,
-      "wape_pct": 19.66,
-      "wape_pond_pct": null,
+      "rmse_log": 0.39888019391962654,
+      "mae_log": 0.11745997658654338,
+      "r2": 0.964509788567936,
+      "mae_kwh": 519.8521286514906,
       "tiempo_s": 0
     },
     {
       "modelo": "Random Forest",
-      "rmse_log": 0.3814,
-      "mae_log": 0.1244,
-      "wape_pct": 20.3,
-      "wape_pond_pct": null,
-      "tiempo_s": 26.29
+      "rmse_log": 0.38178257667986937,
+      "mae_log": 0.12306674640642616,
+      "r2": 0.9674870892783629,
+      "mae_kwh": 526.3933760232692,
+      "tiempo_s": 9.75
+    }
+  ],
+  "mensual": [
+    {
+      "MES_FACTURACION": 202510,
+      "real": 1654106393.3500006,
+      "pred": 1636576729.6594121
+    },
+    {
+      "MES_FACTURACION": 202511,
+      "real": 1521378581.3799999,
+      "pred": 1508824689.483036
+    },
+    {
+      "MES_FACTURACION": 202512,
+      "real": 1529838943.7700005,
+      "pred": 1507356537.757183
+    },
+    {
+      "MES_FACTURACION": 202601,
+      "real": 1676726654.59,
+      "pred": 1657728491.4558616
+    },
+    {
+      "MES_FACTURACION": 202602,
+      "real": 1556062992.6999998,
+      "pred": 1532570812.1442833
+    },
+    {
+      "MES_FACTURACION": 202603,
+      "real": 1618869146.5200002,
+      "pred": 1590154841.506721
+    },
+    {
+      "MES_FACTURACION": 202604,
+      "real": 1654810057.9299996,
+      "pred": 1653519430.7015615
     }
   ],
   "benchmark_nucleos": [
     {
       "nucleos": 1,
-      "tiempo_s": 22.48,
+      "tiempo_s": 20.6,
       "speedup": 1.0,
       "eficiencia": 1.0
     },
     {
-      "nucleos": 2,
-      "tiempo_s": 17.93,
-      "speedup": 1.25,
-      "eficiencia": 0.63
+      "nucleos": 4,
+      "tiempo_s": 9.73,
+      "speedup": 2.12,
+      "eficiencia": 0.53
     }
   ],
-  "nucleos_disponibles": 2,
-  "corte_datos": "20260605",
-  "corte_train_test": 202510
+  "nucleos_disponibles": 4,
+  "n_inusuales": 5909,
+  "registros_prueba": 40326,
+  "umbral_k": 3.0
 }
