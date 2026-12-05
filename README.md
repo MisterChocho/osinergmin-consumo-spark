@@ -37,6 +37,8 @@ Fuente de los datos y licencia Open Data Commons Attribution. [Osinergmin en la 
 
 ## Dashboard
 
+Versión publicada: https://misterchocho.github.io/osinergmin-consumo-spark/
+
 Abre `dashboard/dist/index.html` para explorar el resumen local. Incluye filtros por período, empresa, grupo y uso, gráficos de evolución y ranking, una tabla mensual descargable y una sección con el Random Forest frente a la línea base, el consumo real frente al predicho y el rendimiento con 1 núcleo frente a todos (se llena con `dashboard/dist/modelo.js`, que genera el notebook). El consumo estimado suma, para cada fila de la fuente, el consumo promedio multiplicado por la cantidad de suministros. La suma de suministros por mes incluye observaciones repetidas de un mismo suministro a lo largo del tiempo.
 
 Para regenerar `dashboard/dist/datos.js` con Python 3.11 o posterior y Java 17 o 21:
