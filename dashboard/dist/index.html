@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora el consumo eléctrico facturado por mes, empresa y tipo de uso en el Perú.">
+  <title>Consumo eléctrico del Perú</title>
+  <link rel="stylesheet" href="./estilos.css">
+  <script src="./datos.js" defer></script>
+  <script src="./modelo.js" defer></script>
+  <script src="./panel.js" defer></script>
+  <script src="./modelo-panel.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor portada">
+      <div>
+        <p class="fuente">Datos abiertos · Osinergmin</p>
+        <h1>Consumo eléctrico del Perú</h1>
+        <p class="descripcion">Explora la facturación por mes, empresa y tipo de uso.</p>
+      </div>
+      <a class="enlace-fuente" href="https://www.datosabiertos.gob.pe/dataset/reporte-del-consumo-de-energ%C3%ADa-el%C3%A9ctrica-kwh-mes-organismo-supervisor-de-la-inversi%C3%B3n-en">Ver fuente oficial</a>
+    </div>
+  </header>
+  <main class="contenedor principal">
+    <p id="error" role="alert" hidden></p>
+    <noscript>Activa JavaScript para explorar el dashboard.</noscript>
+    <section id="contenido" hidden>
+      <form id="filtros" class="filtros" aria-label="Filtros del dashboard">
+        <label>Desde<select id="desde"></select></label>
+        <label>Hasta<select id="hasta"></select></label>
+        <label>Empresa<select id="empresa"></select></label>
+        <label>Grupo<select id="grupo"></select></label>
+        <label>Tipo de uso<select id="uso"></select></label>
+        <button type="reset">Restablecer</button>
+      </form>
+      <div class="contexto"><h2>Resumen del período</h2><p id="periodo" role="status"></p></div>
+      <dl class="indicadores">
+        <div><dt>Consumo estimado</dt><dd id="total"></dd><small>GWh facturados</small></div>
+        <div><dt>Suministros-mes</dt><dd id="suministros"></dd><small>Suma de suministros por mes</small></div>
+        <div><dt>Consumo medio ponderado</dt><dd id="promedio"></dd><small>kWh por suministro-mes</small></div>
+        <div><dt>Empresas</dt><dd id="empresas"></dd><small>Con registros en el período</small></div>
+      </dl>
+      <p id="sin-datos" role="status" hidden>No hay registros para estos filtros.</p>
+      <div id="graficos" class="graficos">
+        <section class="tarjeta">
+          <h2>Evolución mensual</h2>
+          <p>Consumo estimado en GWh</p>
+          <div class="grafico">
+            <canvas id="tendencia" role="img" aria-label="Gráfico de evolución mensual. Los valores están en la tabla mensual."></canvas>
+            <div id="valor-mes" class="tooltip" aria-hidden="true" hidden></div>
+          </div>
+        </section>
+        <section class="tarjeta">
+          <h2>Empresas con mayor consumo</h2>
+          <p>Hasta ocho empresas · GWh estimados</p>
+          <ol id="ranking" class="ranking"></ol>
+        </section>
+      </div>
+      <section class="tarjeta detalle">
+        <details>
+          <summary>Tabla mensual y descarga</summary>
+          <div class="detalle-barra"><button id="descargar" type="button">Descargar tabla CSV</button></div>
+          <div class="tabla" tabindex="0" aria-label="Tabla desplazable de consumo mensual">
+            <table>
+              <caption class="solo-lector">Consumo mensual filtrado</caption>
+              <thead><tr><th scope="col">Mes de facturación</th><th scope="col">GWh estimados</th><th scope="col">Suministros-mes</th><th scope="col">kWh por suministro-mes</th></tr></thead>
+              <tbody id="tabla-meses"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section id="modelo" class="tarjeta detalle" hidden>
+        <h2>Modelo de predicción y rendimiento</h2>
+        <p id="modelo-resumen"></p>
+        <h3>Comparación de modelos</h3>
+        <div class="tabla" tabindex="0" aria-label="Tabla desplazable de comparación de modelos">
+          <table><caption class="solo-lector">Comparación de modelos en el conjunto de prueba</caption>
+            <thead><tr><th scope="col">Modelo</th><th scope="col">WAPE (%)</th><th scope="col">WAPE ponderado (%)</th><th scope="col">MAE (log)</th><th scope="col">Entrenamiento (s)</th></tr></thead>
+            <tbody id="tabla-modelos"></tbody></table>
+        </div>
+        <h3>Consumo real y predicho en el conjunto de prueba</h3>
+        <div class="grafico"><canvas id="real-pred" role="img" aria-label="Consumo mensual real y predicho en GWh. Los valores están en la tabla siguiente."></canvas></div>
+        <div class="tabla" tabindex="0" aria-label="Tabla desplazable de consumo real y predicho">
+          <table><caption class="solo-lector">Consumo mensual real y predicho</caption>
+            <thead><tr><th scope="col">Mes</th><th scope="col">Real (GWh)</th><th scope="col">Predicho (GWh)</th><th scope="col">Diferencia (%)</th></tr></thead>
+            <tbody id="tabla-real-pred"></tbody></table>
+        </div>
+        <h3>Rendimiento de Spark por núcleos</h3>
+        <div class="tabla" tabindex="0" aria-label="Tabla desplazable del benchmark">
+          <table><caption class="solo-lector">Speedup y eficiencia por número de núcleos</caption>
+            <thead><tr><th scope="col">Núcleos</th><th scope="col">Tiempo (s)</th><th scope="col">Speedup</th><th scope="col">Eficiencia</th></tr></thead>
+            <tbody id="tabla-bench"></tbody></table>
+        </div>
+      </section>
+      <footer class="metodologia">
+        <h2>Fuente y metodología</h2>
+        <p>El consumo estimado se calcula multiplicando el consumo promedio reportado por la cantidad de suministros de cada registro. Un mismo suministro puede aparecer en varios meses.</p>
+        <p id="calidad"></p>
+        <p>Fuente: Osinergmin, Plataforma Nacional de Datos Abiertos del Perú. Licencia Open Data Commons Attribution.</p>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
