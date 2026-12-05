@@ -41,6 +41,7 @@
       { nombre: "Real", color: "#F5B800", valores: mensual.map((r) => r.real), grosor: 3 },
       { nombre: "Predicho", color: "#7FD1D8", valores: mensual.map((r) => r.pred), trazo: [7, 5] },
     ],
+    oscuro: true, brecha: true,
     formatoEje: (v) => entero.format(Math.round(v)),
     formatoValor: (v) => `${dec.format(v)} GWh`,
   }, animar);

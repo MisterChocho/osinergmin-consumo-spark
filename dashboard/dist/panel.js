@@ -123,7 +123,8 @@ function activar() {
     const serie = meses.filter((mes) => mes >= inicio && mes <= fin);
     grafico.poner({
       etiquetas: serie.map((m) => mesCorto.format(fecha(m))),
-      series: [{ nombre: "Consumo", color: "#17707A", valores: serie.map((m) => (porMes.has(m) ? porMes.get(m).centikwh / 1e8 : null)), relleno: "rgba(23,112,122,.14)" }],
+      series: [{ nombre: "Consumo", color: "#17707A", valores: serie.map((m) => (porMes.has(m) ? porMes.get(m).centikwh / 1e8 : null)), relleno: true }],
+      marcarMax: true,
       desdeCero: true,
       formatoEje: (v) => compacto.format(v),
       formatoValor: (v) => `${decimal.format(v)} GWh`,
