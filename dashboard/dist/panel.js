@@ -196,7 +196,7 @@ function activar() {
       if (++i >= lista.length) detener();
     };
     paso();
-    reproduccion = setInterval(paso, reducido ? 900 : 520);
+    reproduccion = setInterval(paso, reducido ? 1600 : 1100);
   });
 
   id("descargar").addEventListener("click", () => {
