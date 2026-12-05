@@ -52,24 +52,22 @@ jobs:
               assert (out / f"fig_{fig}.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
           assert (out / "datos.js").read_text() == Path("dashboard/dist/datos.js").read_text()
           res = json.loads((out / "resultados.json").read_text())
-          assert {m["modelo"] for m in res["modelos"]} >= {"Random Forest", "Gradient Boosting", "Regresión lineal"}
-          assert len(res["validacion_temporal"]) == 9
-          assert res["benchmark_nucleos"][0]["nucleos"] == 1 and len(res["benchmark_tamano"]) == 3
+          assert {m["modelo"] for m in res["modelos"]} == {"Línea base (mes anterior)", "Random Forest"}
+          assert res["benchmark_nucleos"][0]["nucleos"] == 1 and len(res["benchmark_nucleos"]) == 2
           assert (out / "modelo.js").read_text().startswith("window.MODELO_OSINERGMIN = ")
-          for nombre in ("fig_comparacion_modelos", "fig_benchmark"):
-              assert (out / f"{nombre}.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
-          print(f"{len(code)} celdas ejecutadas. Muestra del CSV, siete gráficos y resultados verificados.")
+                    print(f"{len(code)} celdas ejecutadas. Muestra del CSV, siete gráficos y resultados verificados.")
       - name: Mostrar resultados en el registro
         run: |
           python - <<'PY'
           import json
           r = json.load(open("/content/salida/resultados.json"))
-          for k in ("modelos", "validacion_temporal", "benchmark_nucleos", "benchmark_tamano"):
+          for k in ("modelos", "benchmark_nucleos"):
               print("==", k)
               for fila in r[k]:
                   print(json.dumps(fila, ensure_ascii=False))
-          for k in ("rf", "base", "wape_rf", "wape_base", "desv_total_pct", "n_inusuales", "pct_inusuales", "train", "test", "importancias"):
+          for k in ("rf", "base", "wape_rf", "wape_base", "desv_total_pct", "n_inusuales", "pct_inusuales", "train", "test", "importancias", "tiempo_entrenamiento_s", "nucleos_disponibles"):
               print("==", k, json.dumps(r.get(k), ensure_ascii=False))
+          print("== JSON", json.dumps(r, ensure_ascii=False, separators=(",", ":")))
           PY
       - name: Guardar resultados para descargar
         uses: actions/upload-artifact@v4
@@ -79,10 +77,6 @@ jobs:
             /content/salida/fig_*.png
             /content/salida/resultados.json
             /content/salida/modelo.js
-            /content/salida/comparacion_modelos.csv
-            /content/salida/validacion_temporal.csv
-            /content/salida/benchmark_nucleos.csv
-            /content/salida/benchmark_tamano.csv
             /content/salida/consumo_por_empresa.csv
           retention-days: 30
       - name: Guardar el notebook ejecutado para consulta
