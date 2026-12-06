@@ -15,66 +15,66 @@
     },
     {
       "modelo": "Random Forest",
-      "rmse_log": 0.38178257667986965,
-      "mae_log": 0.12306674640642626,
-      "r2": 0.9674870892783628,
-      "mae_kwh": 526.3933760232685,
-      "tiempo_s": 48.96
+      "rmse_log": 0.38105966760908405,
+      "mae_log": 0.1231716089901837,
+      "r2": 0.967610099740863,
+      "mae_kwh": 528.4524678187964,
+      "tiempo_s": 52.49
     }
   ],
   "mensual": [
     {
       "MES_FACTURACION": 202510,
       "real": 1654106393.35,
-      "pred": 1636576729.659412
+      "pred": 1634278018.2866592
     },
     {
       "MES_FACTURACION": 202511,
       "real": 1521378581.38,
-      "pred": 1508824689.4830356
+      "pred": 1504343027.3631797
     },
     {
       "MES_FACTURACION": 202512,
       "real": 1529838943.77,
-      "pred": 1507356537.757183
+      "pred": 1506546147.4618688
     },
     {
       "MES_FACTURACION": 202601,
       "real": 1676726654.5899997,
-      "pred": 1657728491.4558616
+      "pred": 1654295633.757609
     },
     {
       "MES_FACTURACION": 202602,
       "real": 1556062992.7,
-      "pred": 1532570812.1442833
+      "pred": 1532518288.9577093
     },
     {
       "MES_FACTURACION": 202603,
       "real": 1618869146.5199997,
-      "pred": 1590154841.5067213
+      "pred": 1591096580.386324
     },
     {
       "MES_FACTURACION": 202604,
       "real": 1654810057.929999,
-      "pred": 1653519430.7015617
+      "pred": 1653526546.051763
     }
   ],
   "benchmark_nucleos": [
     {
       "nucleos": 1,
-      "tiempo_s": 53.32,
+      "tiempo_s": 53.13,
       "speedup": 1.0,
       "eficiencia": 1.0
     },
     {
       "nucleos": 2,
-      "tiempo_s": 48.33,
-      "speedup": 1.1,
-      "eficiencia": 0.55
+      "tiempo_s": 47.81,
+      "speedup": 1.11,
+      "eficiencia": 0.56
     }
   ],
   "nucleos_disponibles": 2,
-  "n_inusuales": 5909,
+  "n_inusuales": 5911,
   "registros_prueba": 40326,
   "umbral_k": 3.0
 }
