@@ -4,7 +4,7 @@ Proyecto de Cómputo Distribuido y Paralelo (UPAO). Analiza la facturación elé
 
 ## Resultados principales
 
-Corte de prueba: octubre de 2025 a abril de 2026 (40.326 registros). Todos los números salen de ejecutar el notebook completo en GitHub Actions y están en [`resultados/`](./resultados).
+Corte de prueba: octubre de 2025 a abril de 2026 (40.326 registros). Los números salen de ejecutar el notebook completo en Google Colab y están en [`resultados/`](./resultados). Las métricas del modelo coinciden con la ejecución de verificación en GitHub Actions; solo los tiempos dependen de la máquina.
 
 | Modelo | RMSE (log) | MAE (log) | R² | MAE (kWh por suministro) |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ Corte de prueba: octubre de 2025 a abril de 2026 (40.326 registros). Todos los n
 
 - El Random Forest mejora a la línea base en RMSE y R², pero no en MAE: repetir el mes anterior ya es un predictor muy fuerte.
 - Variaciones inusuales (umbral de 3 desviaciones robustas por tipo de uso): 5.909 de 40.326 registros de prueba.
-- Entrenamiento con 1 núcleo frente a 4 núcleos (nodo de GitHub Actions): 20,6 s frente a 9,7 s, speedup 2,12x y eficiencia 0,53. Los tiempos dependen de la máquina y varían entre ejecuciones.
+- Entrenamiento con 1 núcleo frente a 2 núcleos (nodo de Google Colab): 53,3 s frente a 48,3 s, speedup 1,10x y eficiencia 0,55. Los tiempos dependen de la máquina y varían entre ejecuciones.
 
 Detalle en `resultados/` (`resultados.json` y benchmark) y en el informe del proyecto.
 
