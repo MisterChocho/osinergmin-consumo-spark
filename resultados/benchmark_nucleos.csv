@@ -1,3 +1,5 @@
-nucleos,tiempo_s,speedup,eficiencia
-1,53.13,1.0,1.0
-2,47.81,1.11,0.56
+experimento,filas,nucleos,tiempo_s,speedup,eficiencia
+original,109641,1,59.91,1.0,1.0
+original,109641,2,54.26,1.10,0.55
+replicado_x3,328923,1,146.8,1.0,1.0
+replicado_x3,328923,2,133.0,1.10,0.55

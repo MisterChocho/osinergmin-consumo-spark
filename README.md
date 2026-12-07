@@ -9,11 +9,11 @@ Corte de prueba: octubre de 2025 a abril de 2026 (40.326 registros). Los número
 | Modelo | RMSE (log) | MAE (log) | R² | MAE (kWh por suministro) |
 |---|---|---|---|---|
 | Mes anterior (línea base) | 0,3989 | 0,1175 | 0,9645 | 519,9 |
-| **Random Forest** | **0,3811** | 0,1232 | **0,9676** | 528,5 |
+| **Random Forest** | **0,3818** | 0,1231 | **0,9675** | 526,4 |
 
-- El Random Forest mejora a la línea base en RMSE y R², pero no en MAE: repetir el mes anterior ya es un predictor muy fuerte.
-- Variaciones inusuales (umbral de 3 desviaciones robustas por tipo de uso): 5.911 de 40.326 registros de prueba.
-- Entrenamiento con 1 núcleo frente a 2 núcleos (nodo de Google Colab): 53,1 s frente a 47,8 s, speedup 1,11x y eficiencia 0,56. Los tiempos dependen de la máquina y varían entre ejecuciones.
+- El Random Forest mejora a la línea base en RMSE y R², pero no en MAE: repetir el mes anterior ya es un predictor muy fuerte. La mejora del RMSE es distinguible de cero (bootstrap, IC 95 % = [0,0011; 0,0347]) y se concentra en los cambios grandes de consumo.
+- Variaciones inusuales (umbral de 5 desviaciones robustas por tipo de uso, series con 10 o más suministros): 616 de 25.010 registros evaluados (2,46 %).
+- Entrenamiento con 1 núcleo frente a 2 núcleos (nodo de Google Colab): 59,9 s frente a 54,3 s, speedup 1,10x y eficiencia 0,55; con los datos replicados tres veces el speedup sigue en 1,10x. Los tiempos dependen de la máquina y varían entre ejecuciones.
 
 Detalle en `resultados/` (`resultados.json` y benchmark) y en el informe del proyecto.
 

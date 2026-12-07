@@ -89,7 +89,7 @@
   /* Casos para revisar */
   if (m.n_inusuales && m.registros_prueba) {
     const pct = m.n_inusuales / m.registros_prueba;
-    $("inusuales").replaceChildren(el("strong", { textContent: `${dec1.format(pct * 100)} %` }), `de los registros de prueba (${entero.format(m.n_inusuales)} de ${entero.format(m.registros_prueba)}) se alejan de lo que el modelo esperaba.`);
+    $("inusuales").replaceChildren(el("strong", { textContent: `${dec1.format(pct * 100)} %` }), `de los registros evaluados (${entero.format(m.n_inusuales)} de ${entero.format(m.registros_prueba)}, series con 10 o más suministros) se alejan de lo que el modelo esperaba.`);
     $("inusuales-nota").textContent = `Cada cuadro representa 1/${entero.format(200)} de los registros. Los amarillos son los marcados. Es un criterio estadístico: cada caso necesita verificación y no confirma una falla.`;
     const total = 200, marcados = Math.round(pct * total);
     const marcas = new Set(Array.from({ length: marcados }, (_, k) => Math.floor(k * total / Math.max(1, marcados))));
